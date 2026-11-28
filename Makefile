@@ -24,7 +24,7 @@ endif
 TARGET   := OpenView.exe
 SRC_DIR  := C/src
 INC_DIR  := C/include
-RES_OBJ  := bin/OpenView_res.o
+RES_OBJ  := OpenView_res.o
 
 SRCS := \
 	$(SRC_DIR)/main.c \
@@ -49,7 +49,6 @@ LDFLAGS := -s -mwindows -municode \
 all: $(TARGET)
 
 $(RES_OBJ): OpenView.rc assets/icons/openview.ico
-	$(MKDIR)
 	$(WINDRES) $< -O coff -o $@
 
 $(TARGET): $(SRCS) $(RES_OBJ)
